@@ -1,0 +1,277 @@
+server  : rea 7.0.0
+protocol: 2025-11-25
+tools   : 274
+  - annotate_native_function               Atomically rename one function, set its prototype and/or change entry 
+  - define_native_data_types               Add caller-authored C struct, union, enum and typedef definitions to t
+  - inspect_native_load_image              Inspect provider source digests, loaded mappings, relocations, entries
+  - inspect_native_data_type               Inspect one recovered or caller-defined type by exact database categor
+  - inspect_native_instruction             Inspect bytes, mnemonic, operand tokens, flow and typed incoming/outgo
+  - resolve_native_call_targets            Resolve one explicit static call site using typed provider call refere
+  - address_name                           Resolve the primary analyzed name at a code or data address. Headless 
+  - comment                                Read the regular analysis comment at an explicit address, or the curre
+  - current_address                        Return Hopper's current cursor address for the selected document. Use 
+  - current_procedure                      Return the analyzed procedure containing Hopper's current cursor. This
+  - current_document                       Return the document currently selected by REA's Hopper bridge.
+  - goto_address                           Move Hopper's GUI cursor to a mapped address and return the observed c
+  - inline_comment                         Read the inline instruction comment at an explicit address, or the cur
+  - list_bookmarks                         List every bookmark in the selected Hopper document as address and nam
+  - list_documents                         List provider program or document identities. Hopper may expose severa
+  - list_names                             List every analyzed memory and external symbol as address/value pairs.
+  - list_procedures                        List every analyzed procedure as address/value pairs after provider an
+  - list_segments                          List segments or memory blocks using exclusive end addresses. Ghidra r
+  - list_strings                           List every provider-reported string object or candidate, or filter to 
+  - next_address                           Return the next analyzed object address after an explicit address or c
+  - prev_address                           Return the previous analyzed object start before an explicit address o
+  - procedure_address                      Resolve an unambiguous procedure symbol name or provider-normalized ad
+  - procedure_assembly                     Return assembly for one analyzed procedure identified by symbol or hex
+  - procedure_callees                      Return the provider's resolved direct callees for one procedure identi
+  - procedure_callers                      Return the provider's resolved direct callers for one procedure identi
+  - procedure_info                         Return provider metadata for one procedure identified by symbol or add
+  - read_function_instructions             Return every raw instruction for one analyzed procedure. Instruction t
+  - search_bytes                           Find masked byte signatures in initialized analyzed memory. Hex byte p
+  - read_bytes                             Read analyzed bytes from one provider-normalized virtual address. Ghid
+  - address_to_file_offset                 Map one provider-normalized virtual address to its original nonnegativ
+  - procedure_references                   Return incoming or outgoing reference edges for one procedure. Incomin
+  - procedure_pseudo_code                  Decompile one analyzed procedure by symbol or provider-normalized addr
+  - resolve_containing_procedure           Resolve an arbitrary address, including an interior instruction or exa
+  - search_procedures                      Find analyzed procedures by literal name (default) or regex, including
+  - search_strings                         Find provider-reported strings by literal text (default) or regex. Com
+  - set_address_name                       Assign an analyst name to one mapped hexadecimal address and report wh
+  - set_addresses_names                    Assign analyst names to multiple mapped addresses in one call and retu
+  - set_bookmark                           Create or update a bookmark at a mapped hexadecimal address and report
+  - set_comment                            Write a regular analysis comment at a hexadecimal address and return w
+  - set_inline_comment                     Write an inline instruction comment at a hexadecimal address and retur
+  - unset_bookmark                         Remove the bookmark at a mapped hexadecimal address and return whether
+  - xrefs                                  Return analyzed references to a code or data address. Hopper may defau
+  - inspect_native_dispatch_metadata       Inspect analyzed Objective-C class/method and Swift mangled symbols, w
+  - get_objc_classes                       Find Objective-C class labels, optionally by literal substring. Labels
+  - get_objc_protocols                     Discover and deduplicate Objective-C and Swift protocol labels.
+  - batch_decompile                        Decompile an explicit list of procedure symbols/addresses in input ord
+  - decompile_all                          Export pseudocode for all or selected analyzed functions to a director
+  - get_call_graph                         Traverse the provider-observed caller or callee graph from one symbol/
+  - analyze_swift_types                    Classify analyzed Swift procedure names into classes, structs, enums, 
+  - find_xrefs_to_name                     Find references to an analyzed symbol name: resolves an exact observed
+  - binary_overview                        Summarize the bound document, complete provider-inventory procedure/st
+  - analyze_function                       Inspect one native function by symbol or provider-returned address. De
+  - inspect_native_api                     Inspect recovered parameter/return boundary types and jump-table dispa
+  - trace_feature                          Search procedure/string inventories for the complete literal query, th
+  - trace_call_path                        Resolve start and optional goal symbols or addresses, then trace direc
+  - trace_native_ui_action                 Trace one unique compiled UI action, object ID, native symbol or exact
+  - trace_native_values                    Trace static value dependencies across resolved calls from one native 
+  - observe_native_ui                      Observe one already-running native app window by PID/window ID, bound 
+  - capture_native_ui_scenario             Interact with one exact native app window through selected-element pre
+  - observe_native_calls                   Launch the active Mach-O under LLDB and record selected function/Objec
+  - inspect_macho                          Inspect Mach-O slices, load commands, linkage, build metadata, segment
+  - inspect_signature                      Inspect the selected Mach-O slice's signing identity, hashes, authorit
+  - inspect_plist                          Parse Info.plist from an open binary or bundle-resource session, or se
+  - list_architectures                     List thin/universal Mach-O slices with file offsets, sizes, alignment,
+  - demangle_swift                         Demangle an ordered list of single-line Swift symbols without Hopper. 
+  - inspect_with_objdump                   Inspect a local artifact with caller-selected objdump and GNU-style ar
+  - execute_rizin_command                  Run one caller-selected Rizin command on a local artifact. Commands/pl
+  - list_cutter_sessions                   Find live REA bridge sessions in Cutter and return document identity a
+  - cutter_command                         Run one arbitrary Rizin command in a selected Cutter session; it may p
+  - start_gdb_session                      Start a persistent caller-supplied GDB session and return its session 
+  - gdb_console                            Run one unrestricted command in a persistent GDB session; commands can
+  - gdb_session_status                     Return the observed lifecycle state and bounded recent MI records and 
+  - close_gdb_session                      Close the owned GDB process after verifying the inferior state. When o
+  - start_rizin_debug_session              Start a persistent Rizin debugger for one selected target/backend. Lin
+  - rizin_debug_command                    Run one unrestricted command in a persistent Rizin debugger; it can ac
+  - rizin_debug_session_status             Return observed lifecycle state and bounded recent NUL-framed output a
+  - close_rizin_debug_session              Close the REA-owned Rizin debugger after verifying no inferior remains
+  - inspect_devicetree                     Inspect an explicit local flattened devicetree blob (FDT v16/v17) with
+  - inspect_pe_load_config                 Inspect PE32/PE32+ TLS callbacks and sized load configuration without 
+  - inspect_pe_overlay                     Report the overlay appended after a PE32/PE32+ image without executing
+  - inspect_binary_hardening               Inspect static hardening declarations in a local ELF, PE or Mach-O, in
+  - inspect_native_initializers            List declared initializer/finalizer functions in a local ELF32/64 or s
+  - inspect_elf_notes                      Inspect one explicit local ELF32/ELF64 image's PT_NOTE program headers
+  - inspect_dwarf_units                    Inspect DWARF 2 through 5 compile-unit headers and the unit DIE in one
+  - inspect_elf_debug_link                 Inspect one explicit local ELF32/ELF64 image for separate debug-file l
+  - inspect_elf_unwind_ranges              Inspect ELF32/64 .eh_frame and .eh_frame_hdr for paged FDE function ra
+  - inspect_pe_unwind_ranges               Inspect the x64 PE exception directory (.pdata RUNTIME_FUNCTION entrie
+  - inspect_macho_function_starts          Decode LC_FUNCTION_STARTS and LC_DATA_IN_CODE for one thin Mach-O or o
+  - inspect_apple_ips                      Inspect a local Apple .ips crash report for process, exception/termina
+  - inspect_kernel_module                  Inspect an uncompressed local ELF32/64 ET_REL Linux kernel module for 
+  - inspect_elf_dependencies               Inspect one explicit local ELF32/ELF64 ET_EXEC or ET_DYN image's load-
+  - inspect_kernel_build_config            Inspect a local Linux kernel image (vmlinux, raw arm64 Image, x86 bzIm
+  - inspect_byte_entropy                   Inspect Shannon byte entropy for one explicit local file offline, with
+  - inspect_pe_certificates                Inspect a local PE32/PE32+ certificate directory without executing it 
+  - inspect_pe_imports                     Inspect local PE32/PE32+ standard and delay-load imports without execu
+  - inspect_windows_shortcut               Inspect a local Windows Shell Link (.lnk) without resolving or executi
+  - inspect_pe_resources                   Inspect a local PE32/PE32+ resource tree without execution: type/name/
+  - inspect_native_exports                 Inspect PE/ELF exports without execution or an analysis engine; use in
+  - inspect_binary_layout                  Inspect static ELF section/segment, symbol, relocation, linkage and mi
+  - inspect_recorded_crash                 Inspect a saved Linux ELF64 little-endian amd64/AArch64 core without l
+  - inspect_esp_nvs                        Decode an ESP-IDF v1/v2 Non-Volatile Storage (NVS) flash partition or 
+  - inspect_firmware_vector_table          Decode an ARM M-profile (armv6-m, armv7-m, armv7e-m, armv8-m.base, arm
+  - audit_release_exposure                 Report what static analysis of a shipped application artifact recovers
+  - inspect_labview_artifact               Inspect the RSRC container of a local LabVIEW artifact: a .vi/.ctl/.ll
+  - inspect_artifact                       Inventory an archive, app package, directory, firmware container or su
+  - extract_artifact                       Write all or selected regular files from the active supported archive 
+  - decode_interface_builder               Decode compiled storyboard and nib archives inside the active Apple ap
+  - inspect_keyed_archive                  Inspect one Foundation keyed archive plist in the active app bundle, w
+  - inspect_asset_catalog                  Inspect compiled Assets.car metadata in an active Apple app bundle. Re
+  - trace_dylib_resolution                 Trace how dyld would resolve each Mach-O dylib load for the active Mac
+  - inspect_desktop_application            Identify runtime candidates and next probes in a local desktop app dir
+  - inspect_evm_interface                  Infer interface candidates from explicit local flat EVM bytecode using
+  - inspect_go_binary                      Read embedded Go compiler, module, dependency/replacement and build-se
+  - inspect_il2cpp_metadata                Inspect Unity IL2CPP metadata versions 24/27/29/31/39, optionally link
+  - inspect_model_artifact                 Inspect GGUF v2/v3 or safetensors metadata and tensor declarations wit
+  - inspect_gpu_code_objects               Inspect CUDA/HIP code objects in local ELF/PE, fatbins, CUBIN, PTX or 
+  - inspect_rust_binary                    Read the embedded cargo-auditable crate dependencies of a local ELF, P
+  - inspect_python_pyc                     Inspect local CPython 3.7–3.15 .pyc headers and nested code objects wi
+  - inspect_deb_package                    Inspect a local Debian .deb without installing it, running maintainer 
+  - inspect_nuget_nupkg                    Inspect a local NuGet .nupkg ZIP without restoring, executing, or cont
+  - inspect_vsix_package                   Inspect a local VS Code .vsix ZIP without installing, executing, or co
+  - inspect_oci_image_layout               Inspect a local OCI image-layout directory (oci-layout, index.json, bl
+  - inspect_yara_matches                   Scan one local file with caller-supplied YARA rule files using the ins
+  - inspect_erlang_beam                    Inspect an Erlang BEAM IFF file without executing bytecode or requirin
+  - inspect_v8_code_cache                  Inspect a local bytenode .jsc or compatible V8 code-cache container as
+  - inspect_maven_gradle_metadata          Inspect a local Maven pom.xml or Gradle .module metadata file as stati
+  - inspect_wasm_artifact                  Validate and inspect local WASM with caller-supplied WABT >=1.0.42 <1.
+  - compare_wasm_interfaces                Compare typed core WASM import/export names, kinds and exact signature
+  - inspect_apk_signature                  Inspect declared APK v1/v2/v3/v3.1 signers, certificate fingerprints, 
+  - inspect_sqlite_database                Inspect a local SQLite snapshot and sibling WAL without modifying them
+  - inspect_packet_fields                  Find protocols or field definitions registered in installed TShark 4.x
+  - inspect_packet_capture                 Extract caller-selected TShark fields from a saved packet capture, wit
+  - inspect_signal_decoders                List installed sigrok decoder IDs/names, or supply an exact decoder ID
+  - decode_signal_recording                Decode a saved logic/signal recording with an explicitly selected sigr
+  - inspect_managed_artifact               Inspect PE/CLI identity, classification and metadata inventories from 
+  - inspect_managed_members                Inspect PE/CLI types, members, signatures, CIL hashes/instruction tupl
+  - inspect_managed_native_boundaries      Inspect PE/CLI ModuleRef, ImplMap/PInvoke declarations, CLI native-hea
+  - compare_managed_members                Compare two authenticated inspect_managed_members Evidence records, in
+  - verify_managed_native_boundaries       Verify managed P/Invoke/native-boundary declarations against authentic
+  - import_managed_reconstruction          Import decompiler-produced managed reconstruction against authenticate
+  - project_managed_application_graph      Project authenticated managed artifact, member, and native-boundary Ev
+  - inspect_firmware_regions               Inspect signature candidates in a local firmware file with Binwalk 3.1
+  - extract_firmware                       Extract selected local firmware bytes with Unblob 26.6.x (verified wit
+  - inspect_uefi_firmware                  Map PI firmware volumes, FFS files, section chains, AMD PSP directory 
+  - extract_uefi_firmware                  Extract FFS bodies and section payloads from a local UEFI image into a
+  - inspect_uefi_nvram                     Map AMI NVAR chains and TianoCore EDK2 / OVMF VARIABLE_STORE_HEADER re
+  - inspect_android_jni_bindings           Link an APK's DEX native declarations to Java_* exports and static JNI
+  - inspect_android_package                Inspect APK package/SDK/permission declarations, decoded manifest, sta
+  - search_android_classes                 Search top-level decompiler class-name rows in an explicit local APK b
+  - inspect_android_class                  Inspect one exact Android class's methods, fields, inner classes, DEX 
+  - inspect_android_method                 Decompile one Android method, with explicit overload_index when names 
+  - trace_android_references               Trace incoming static using nodes to an exact Android class or selecte
+  - inspect_pcap_client                    Inspect the caller-selected tshark and capinfos binaries: selected com
+  - inspect_pcap_capture                   Summarize a saved pcap/pcapng snapshot: exact packet count, SHA-256, I
+  - identify_flutter_build                 Identify a Flutter app's build facts by pure parsing: observed Dart sn
+  - inspect_dart_aot                       Inspect one APK ABI's Dart AOT snapshot without executing it. Supports
+  - list_frida_devices                     List Frida devices currently available to this host, optionally connec
+  - list_frida_processes                   List processes observed on a selected Frida device or caller-supplied 
+  - start_frida_session                    Attach Frida to one selected process or spawn one selected target. Spa
+  - load_frida_script                      Load caller-supplied JavaScript into a Frida session. Scripts can read
+  - resume_frida_session                   Resume the process created by a paused Frida spawn session. Attached p
+  - unload_frida_script                    Unload one caller-selected Frida script from a live session. This remo
+  - frida_session_status                   Read observed Frida session state on each call. Omitted detail returns
+  - close_frida_session                    Unload session scripts and attempt to detach REA's Frida session. Then
+  - instrument_with_frida                  Run caller-authored Frida JavaScript against a selected process for on
+  - inspect_apktool_client                 Inspect the caller-selected apktool launcher: resolved command, select
+  - decode_android_resources               Decode APK resources with apktool d --no-src: readable manifest, versi
+  - inspect_jeb_client                     Inspect the running JEB client serving MCP: engine version, GUI or hea
+  - open_jeb_project                       Open or create a JEB project from an artifact file or existing .jdb2 d
+  - list_jeb_units                         List project units by stable unit path and type, with optional wildcar
+  - decompile_jeb_item                     Decompile one type or method to engine pseudo-code using its decompile
+  - inspect_adb_client                     Inspect the caller-selected adb client: resolved binary, version, and 
+  - list_adb_devices                       List attached devices exactly as `adb devices -l` reports them: serial
+  - inspect_adb_device                     Inspect one device's build identity through a fixed `getprop` whitelis
+  - list_adb_packages                      List installed packages on one device with each base APK's device path
+  - pull_adb_package                       Pull one installed package's complete APK set (base plus every split, 
+  - read_adb_logcat                        Read a bounded dump of the device log (`logcat -d -t`) for one buffer,
+  - inspect_adb_package                    Inspect installed-package versions, install times, installer, user id,
+  - pull_adb_file                          Pull one absolute device path (a database, shared-preferences XML, or 
+  - push_adb_file                          Push one local file to an absolute device path. If the destination is 
+  - capture_adb_screen                     Capture one frame of the device screen as a PNG (`screencap -p` throug
+  - list_adb_processes                     List running processes exactly as `ps -A` reports them: user, pid, ppi
+  - list_adb_directory                     List the immediate children of one absolute device directory, includin
+  - list_adb_features                      List the device's declared hardware and software features (`pm list fe
+  - list_adb_services                      List the device's binder services with their interfaces (`service list
+  - inspect_adb_display                    Read physical and override size/density from `wm size` and `wm density
+  - inspect_adb_window                     Report the window manager's focus declarations with display context, o
+  - read_adb_setting                       Read one settings value (`settings get`) from the system, secure, or g
+  - collect_adb_bugreport                  Collect one device-generated bugreport archive (`adb bugreport`) into 
+  - resolve_adb_packages                   Find installed packages by case-insensitive package-name substring and
+  - install_adb_package                    Install one local APK on the device (`adb install [-r]`), recording th
+  - uninstall_adb_package                  Request package removal for user 0 (`adb shell pm uninstall --user 0`)
+  - start_adb_app                          Start one installed app's resolved launcher activity with `am start -W
+  - start_adb_activity                     Start an intent with `am start -W`: one action, optional data URI, opt
+  - stop_adb_app                           Force-stop every process of one package (`am force-stop`), ending a dy
+  - list_browser_targets                   List pages exposed by one loopback Chrome DevTools Protocol endpoint, 
+  - inspect_web_page                       Passively inspect one selected page target through CDP without evaluat
+  - analyze_web_bundle                     Recover a static chunk graph, route/endpoint candidates, vendor finger
+  - observe_web_session                    Arm a CDP observation window of the requested duration while the user 
+  - discover_webmcp_tools                  Passively inventory every page-registered WebMCP tool and its complete
+  - compare_web_captures                   Compare two passive page inspections or two recorded browser scenarios
+  - capture_web_screenshot                 Capture the current visible viewport of one configured page as an inli
+  - compare_web_screenshots                Compare two self-verifying PNG screenshot artifacts with local pixel m
+  - capture_browser_scenario               Drive a browser scenario when passive observation cannot exercise the 
+  - observe_web_execution                  Instrument one selected CDP page for a finite, externally driven preci
+  - inspect_web_event_listeners            Inspect listeners registered directly on the first main-document CSS m
+  - inspect_web_network_capture            Inspect a saved local HAR 1.2, mitmproxy, Fiddler SAZ or supported aio
+  - list_electron_targets                  List every Electron file:// page target from a selected loopback CDP e
+  - inspect_electron_page                  Passively inspect one Electron file page by supplying its loopback CDP
+  - analyze_javascript_application         Build a static application graph from a local ASAR or extracted JavaSc
+  - reconcile_javascript_runtime           Reconcile verified static JavaScript application graphs with existing 
+  - capture_electron_scenario              Launch and exercise an owned Electron app when passive CDP/Inspector o
+  - inspect_electron_fuses                 Inspect packaged Electron fuse bytes in one local macOS app bundle, El
+  - list_javascript_runtime_targets        List every eligible Node/Electron V8 Inspector target from an explicit
+  - observe_javascript_runtime             Passively observe loaded-script and execution-context metadata on one 
+  - inspect_analysis_settings              Inspect REA's editable runtime admission sizes, deadlines and worker h
+  - update_analysis_settings               Atomically set or reset editable runtime defaults for new work. Change
+  - inspect_analysis_view                  Read summaries, selected facts, or pages from completed Evidence witho
+  - inspect_api_contract                   Inspect declared APIs in local OpenAPI JSON or GraphQL SDL without a s
+  - inspect_ntfs_journal                   Inspect USN V2/V3/V4 records from a local acquired NTFS journal with a
+  - inspect_playwright_trace               Inspect a local Playwright v10 trace ZIP offline, without browser repl
+  - search_guidance                        Find installed REA workflow guidance by query words. Returns ranked se
+  - guided_workflows                       List or render REA's existing guided workflows. Rendering returns guid
+  - read_guidance_section                  Retrieve a section selected by search_guidance from the installed REA 
+  - trace_application_feature              Trace a typed literal seed through every reachable part of an authenti
+  - trace_javascript_semantics             Trace static JavaScript data-flow, direct call/return, and closure rel
+  - compare_application_versions           Compare two authenticated JavaScript Application Graph versions, suppl
+  - compare_static_and_observed_endpoints  Compare static JavaScript endpoints with requests recorded in HAR Evid
+  - compare_source_to_bundle               Map committed historical source to an authenticated JavaScript Applica
+  - compare_javascript_export_shapes       Compare static return-property shapes for one exact module/export on e
+  - build_reconstruction_obligation_ledger Build a deterministic reconstruction-obligation ledger from an authent
+  - evaluate_reconstruction_coverage       Check evidence-backed reconstruction coverage for one named boundary. 
+  - project_android_application_graph      Build a static Android application inventory from the authenticated ne
+  - project_apple_application_graph        Build a static Apple application inventory from the authenticated nest
+  - project_harmony_application_graph      Build a static HarmonyOS inventory from the authenticated nested inven
+  - trace_web_source_location              Map one generated position in an exported script through a caller-pair
+  - trace_web_module_imports               Resolve native ES imports/re-exports from one script in a local export
+  - export_web_scripts                     Export JavaScript bytes already retained in one local inspect_web_page
+  - export_environment_bundle              Write an agent environment bundle from capture_browser_scenario Eviden
+  - recover_javascript_sources             Recover readable modules from local UTF-8 JavaScript bundles into an a
+  - start_build_computer                   Start a local agentenv computer, installing/downloading app packages a
+  - act_on_build_computer                  Act on a running build computer with screenshot, click, drag, scroll, 
+  - start_build_capture                    Launch the app under capture on a request-built computer and return it
+  - mark_build_checkpoint                  Checkpoint the running capture under a unique name; returns acknowledg
+  - stop_build_capture                     Close the captured app and finish its capture. Returns checkpoints, pa
+  - export_build_environment               Export the stopped capture and given tasks as an agentenv app bundle, 
+  - check_build_task                       Evaluate saved-state task checks or run a screen_judge through its con
+  - record_build_consent                   Record a consent the person gave, in their own words, after you asked 
+  - close_build_computer                   Tear down a build computer and discard its state, cancelling its activ
+  - measure_build_task                     Measure how hard an exported bundle's task is for a model: run it in f
+  - close_binary                           Release the active engine and owned resources while retaining investig
+  - reset_investigation                    Discard retained Evidence and Unknown revision history, including engi
+  - binary_session                         Inspect current target, provider capabilities, analysis and server ide
+  - open_binary                            Open a validated local artifact or analysis database and bind its anal
+  - open_bundle_resources                  Open a local app bundle for read-only plist, Interface Builder, asset 
+  - export_evidence_bundle                 Atomically write the session's deterministic Evidence bundle to the re
+  - import_evidence_bundle                 Read the JSON bundle at the supplied local path, validate every Eviden
+  - capture_process_scenario               Run a caller-selected command under a PTY and return process capture E
+  - compare_process_captures               Compare compatible process captures, inline or by {kind:"retained-evid
+  - compare_artifacts                      Compare complete artifact inventories by occurrence path, content iden
+  - compare_functions                      Compare two explicit analyze_function Evidence records or exact retain
+  - compare_bundles                        Compare two canonical Evidence bundles by exact record membership, exp
+  - find_changed_behavior                  Aggregate validated process, artifact, and function comparison Evidenc
+  - build_call_path                        Build the shortest direct-callee paths from complete analyze_function 
+  - correlate_static_and_runtime           Evaluate every explicit caller-declared hypothesis between static and 
+  - verify_reconstruction                  Verify a finite typed behavioral, structural, and visual specification
+  - list_unknowns                          List tracked questions' current revisions in deterministic ID order, w
+  - record_unknown                         Create one deterministic residual unknown and immutable mutation evide
+  - update_unknown                         Append a full-state revision to one tracked question, with immutable m
+  - verify_unknown_resolution              Check a tracked question's current resolution against bundled Evidence
+  - get_evidence_bundle                    Read retained Evidence and tracked questions without rerunning provide
+  - get_navigation_context                 Return the selected document, current address, and containing/current 
+  - inspect_address_context                Inspect one explicit reproducible address for its analyzed name, conta
+  - match_native_functions                 Pair two retained list_procedures inventories by unique exact symbols,
